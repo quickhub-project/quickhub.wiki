@@ -189,3 +189,16 @@ By default, resources are shared. This means that only the uniqueness of the Res
 ```c++
 setDynamicContent(true)
 ```
+can be called. This ensures that the ResourceManager does not even include the resource in the pool. A check whether the resource already exists always fails which leads to the fact that for each client an own instance of a resource is requested.
+
+## Complex data structures and working with databases
+
+If you are dealing with more complex data structures, where different resource types sometimes map the same data fragments, a common data structure must be used to ensure that changes to the data are communicated to all the resources involved via signals. This is the only way to ensure that all clients are always up to date.
+
+Example: There is a list resource that displays an overview list of all users. First name, last name, email address and the userID. In addition, there is also an object resource (e.g. accessible under myPlugin/users/4711) which provides all fields of the user 4711. A special feature of QuickHub is the real-time synchronization on the user interface. To maintain this, the ListResource must be aware of changes made via the ObjectResource. This means that you need a common data structure between the database and the resources, which passes the corresponding changes to all involved resources via signal.
+
+If you are working now with large data sets you must become creative, since you cannot constantly hold the entire data base contents in the RAM. In 2log this problem was solved by a store, which holds all user objects that are currently "in circulation". The individual user objects are managed with shared pointers and created only when needed. The Store itself possesses however only weak-Pointer (SmartPointer, with which the reference counter is not counted up) on the appropriate user objects. This means that the objects destroy themselves as soon as no more resources have references to the objects.
+
+If a client now requests a (possibly filtered) user list, a query with the corresponding parameters is executed on the database. The userIDs matching the query are returned. For each of these IDs, the corresponding object is now requested via the store. If it already exists (for example because another resource already works with it) the existing instance is returned via shared pointer. If not, the object is created again.
+
+On the one hand, this ensures that only objects that are actually needed are kept in RAM. On the other hand, it is ensured that changes to an entity are kept synchronous across multiple resources due to a common data structure.
