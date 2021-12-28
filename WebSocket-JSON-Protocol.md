@@ -75,8 +75,8 @@ Let's use our just created channel to log in.
     "uuid": "1"
 }
 ```
-In this example we use the initial standard password to log in. In case of success the server will answer with: 
-
+In this example we use the initial standard password to log in. 
+In case of success the server will answer with the following message. In addition to the token, you will receive further information about the logged-in user.
 
 ```
 {
@@ -108,6 +108,7 @@ In this example we use the initial standard password to log in. In case of succe
 }
 ```
 
+Make sure to store the token, it will be needed for any further operations.
 
 
 
