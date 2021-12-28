@@ -110,5 +110,25 @@ In case of success the server will answer with the following message. In additio
 
 Make sure to store the token, it will be needed for any further operations.
 
+To logout, send the following command:
+```
+{
+    "command": "send",
+    "payload": {
+        "command": "user:logout",
+        "token": "<YOUR TOKEN>"
+    },
+    "uuid": "1"
+}
+```
+The server will confirm with the following message:
 
-
+```
+{
+    "command": "send",
+    "payload": {
+        "command": "logout:success"
+    },
+    "uuid": "1"
+}
+```
