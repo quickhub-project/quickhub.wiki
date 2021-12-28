@@ -60,6 +60,10 @@ So let's login to receive a session token.
 
 # Login
 
+There are two different ways to log in. On the one hand as user with username and password and on the other hand as Device. 
+In both cases, a token is returned that allows access to the data resources. 
+
+## Login as a User
 Let's use our just created channel to log in.
 
 ```
