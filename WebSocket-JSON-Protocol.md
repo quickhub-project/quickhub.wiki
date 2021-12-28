@@ -35,7 +35,25 @@ Now you are able to use the new channel to send messages to the server:
 ```
 
 The server also use the same structure to answer within a specific channel. 
+You can open and close channels as desired.
 
+To close a communication channel use the following command: 
+
+```
+{
+    "command": "connection:close",
+    "uuid": "1"
+}
+```
+
+The server will confirm with:
+
+```
+{
+    "command": "connection:closed",
+    "uuid": "1"
+}
+```
 
 Exactly one communication channel is required per subscription. Accordingly, a message can be precisely assigned to a topic via the channel uuid. After opening a channel you can subscribe to a resource. Note: It's also possible to switch the subscribed topic within the lifetime of such a channel. However, before we can subscribe to a data resource, we need a session token to authenticate ourselves.
 So let's login to receive a session token.
@@ -89,5 +107,7 @@ In this example we use the initial standard password to log in. In case of succe
     "uuid": "1"
 }
 ```
+
+
 
 
