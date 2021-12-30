@@ -1,4 +1,4 @@
-The QuickHub protocol is based on simple JSON messages. Use the `sendBinary()` function to send the messages. With this there are significantly less problems with different encoding.
+The QuickHub protocol is based on simple JSON messages. 
 
 # Communication channels
 
@@ -55,15 +55,24 @@ The server will confirm with:
 }
 ```
 
-Exactly one communication channel is required per subscription. Accordingly, a message can be precisely assigned to a topic via the channel uuid. After opening a channel you can subscribe to a resource. Note: It's also possible to switch the subscribed topic within the lifetime of such a channel. However, before we can subscribe to a data resource, we need a session token to authenticate ourselves.
+Exactly one communication channel is required per subscription. Accordingly, a message can be precisely assigned to a topic via the channel uuid. After opening a channel you can subscribe to a resource. Note: It's also possible to switch the subscribed topic within the lifetime of such a channel. 
+
+Since from here on all communication happens only via these channels, I will omit the outer `send` command in most places of this documentation. So don't be confused when the outer channel stuff will be missing at some points. 
+
+However, before we can subscribe to a data resource, we need a session token to authenticate ourselves.
 So let's login to receive a session token.
 
-# Login
+# Sessions
 
-There are two different ways to log in. On the one hand as user with username and password and on the other hand as Device. 
-In both cases, a token is returned that allows access to the data resources. 
+There are two different ways to open a session. On the one hand as user with username and password login and on the other hand as Device. 
+In both cases, you will receive an auth token which is needed for most of the operations. 
 
-## Login as a User
+## User sessions
+
+If you want to log in as a human being, for example because you want to implement a client, then you're right here.
+The authentication of users works via username and password. User logins allow multiple independent sessions at the same time, because a user can be logged in on different devices. 
+
+### Login
 Let's use our just created channel to log in.
 
 ```
@@ -89,7 +98,7 @@ In case of success the server will answer with the following message. In additio
         "command": "user:login:success",
         "payload": {
             "token": "{2cf458ca-5716-4fac-a9c8-03651170bf30}",
-            "tokenExpiration": 1640720923153,
+            "tokenExpiration": 1200,
             "user": {
                 "eMail": "",
                 "group": "",
@@ -112,8 +121,27 @@ In case of success the server will answer with the following message. In additio
 }
 ```
 
-Make sure to store the token, it will be needed for any further operations.
+### Token Expiration
 
+Make sure to store the token, it will be needed for any further operations. Note that tokens from user sessions can expire, depending on the server configuration. The token is automatically renewed each time it is used.Once the expiration time has elapsed, the user is logged out and all channels to data resources are disconnected. However, the WebSocket connection itself remains intact.
+
+`tokenExpiration` specifies how long it takes for a token to expire after it was last used. The default are 20 minutes.
+
+To avoid session timeouts, make sure to call ```user:extendsession``` periodically. 
+
+```
+{
+    "command": "send",
+    "payload": {
+        "command": "user:extendsession",
+        "token": "<YOUR TOKEN>"
+    },
+    "uuid": "1"
+}
+```
+But this should only be done in exceptional situations, as automatic logout is usually desired and is a security feature. Before you automatically extend the token, ask yourself if a device session is not the better choice for your use case.
+
+### Logout
 To logout, send the following command:
 ```
 {
