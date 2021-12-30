@@ -199,7 +199,7 @@ When it fails, you will receive something like..
    "command":"synclist:attach:fail",
    "errorstring":"Something really bad happened"
 }
-``
+```
 In case of success, the server responds with `{"command": "synclist:attach:success"}`.
 The Second message you receive contains a complete dump of the list.
 
