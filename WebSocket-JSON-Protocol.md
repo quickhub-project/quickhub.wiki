@@ -67,12 +67,11 @@ So let's login to receive a session token.
 There are two different ways to open a session. On the one hand as user with username and password login and on the other hand as Device. 
 In both cases, you will receive an auth token which is needed for most of the operations. 
 
-## User sessions
-
 If you want to log in as a human being, for example because you want to implement a client, then you're right here.
 The authentication of users works via username and password. User logins allow multiple independent sessions at the same time, because a user can be logged in on different devices. 
 
-### Login
+## Login
+
 Let's use our just created channel to log in.
 
 ```
@@ -121,7 +120,7 @@ In case of success the server will answer with the following message. In additio
 }
 ```
 
-### Token Expiration
+## Token Expiration
 
 Make sure to store the token, it will be needed for any further operations. Note that tokens from user sessions can expire, depending on the server configuration. The token is automatically renewed each time it is used.Once the expiration time has elapsed, the user is logged out and all channels to data resources are disconnected. However, the WebSocket connection itself remains intact.
 
@@ -141,7 +140,10 @@ To avoid session timeouts, make sure to call ```user:extendsession``` periodical
 ```
 But this should only be done in exceptional situations, as automatic logout is usually desired and is a security feature. Before you automatically extend the token, ask yourself if a device session is not the better choice for your use case.
 
-### Logout
+A legitimate use case for automatic session renewal would be, for example, a checkout view that must always be available. Or in general situations where a login by re-entering a password is explicitly undesirable.
+
+## Logout
+
 To logout, send the following command:
 ```
 {
@@ -164,3 +166,40 @@ The server will confirm with the following message:
     "uuid": "1"
 }
 ```
+
+
+# Resources 
+
+The following example JSON messages always take place in the context of a separate communication channel, as already mentioned in the first section. So don't be confused that the outer `send` command will be ommited from here on.
+
+After opening a new channel, we send the attach command. You can attach to three kind of data resources:
+ - Synchronized lists
+ - Synchronized JSON objects
+
+The descriptor is a string and describes to which resource you want to connect concretely. It is a kind of unique identifier which selects the underlying data source. QuickHub comes with two endpoints that implicitly create the resource when they are used for the first time. The data will be automatically persisted on the file system on the server side. The corresponding descriptor always starts with `home/...` or `public/...`.
+
+In addition to the endpoints provided by QuickHub, additional endpoints can be added via plugins. An example of this is 2log.io, which provides application-specific data endpoints via various plugins.
+
+## Lists
+
+To attach your channel to a list, send the following command:
+
+```
+{
+   "command":"synclist:attach",
+   "payload":{
+      "descriptor":"home/myownlist"
+   },
+   "token":"{d6c5c2b1-f0e8-4bda-a8c3-2df8a152e711}"
+}
+```
+When it fails, you will receive something like..
+```
+{
+   "command":"synclist:attach:fail",
+   "errorstring":"Something really bad happened"
+}
+``
+In case of success, the server responds with `{"command": "synclist:attach:success"}`.
+The Second message you receive contains a complete dump of the list.
+
