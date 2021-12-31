@@ -201,5 +201,26 @@ When it fails, you will receive something like..
 }
 ```
 In case of success, the server responds with `{"command": "synclist:attach:success"}`.
-The Second message you receive contains a complete dump of the list.
+The Second message you receive is a init message, which contains the number of items in the list.
+```
+{
+   "command":"synclist:init",
+   "parameters":{
+      "count":42,
+      "metadata":{
+         "headline":"My todo list"
+      }
+   }
+}
+```
+Based on the item count it's up to you wether you request the whole list or just a subset. The metadata field can be used to store additional meta information about the list in form of a simple JSON object. It might be empty If you didn't put some data in it.
+
+If you decide to fetch the whole list, just send 
+
+```
+{
+   "command":"synclist:dump",
+   "token":"{d6c5c2b1-f0e8-4bda-a8c3-2df8a152e711}"
+}
+```
 
