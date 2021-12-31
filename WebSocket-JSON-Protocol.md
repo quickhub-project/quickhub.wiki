@@ -224,8 +224,8 @@ If you decide to fetch the whole list, just send
 }
 ```
 
-
 And the server will give you the whole list at once:
+
 ```
 {
    "command":"synclist:dump",
@@ -254,8 +254,10 @@ And the server will give you the whole list at once:
          }
       ],
       "metadata":{
-         
+         "headline":"The 2log people"
       }
    }
 }
 ```
+
+Note: If the list is empty, the server will directly send you an (empty) dump command instead of `synclist:init`.
