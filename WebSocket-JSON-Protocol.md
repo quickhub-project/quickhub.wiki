@@ -188,7 +188,7 @@ To attach your channel to a list, send the following command:
 {
    "command":"synclist:attach",
    "payload":{
-      "descriptor":"home/myownlist"
+      "descriptor":"public/2log-people"
    },
    "token":"{d6c5c2b1-f0e8-4bda-a8c3-2df8a152e711}"
 }
@@ -206,9 +206,9 @@ The Second message you receive is a init message, which contains the number of i
 {
    "command":"synclist:init",
    "parameters":{
-      "count":42,
+      "count": 3,
       "metadata":{
-         "headline":"My todo list"
+         "headline":"The 2log people"
       }
    }
 }
@@ -224,3 +224,38 @@ If you decide to fetch the whole list, just send
 }
 ```
 
+
+And the server will give you the whole list at once:
+```
+{
+   "command":"synclist:dump",
+   "parameters":{
+      "data":[
+         {
+            "data":{
+               "mail":"sascha@2log.io",
+               "name":"Sascha",
+            },
+            "uuid":"61ce3a492792a23e93583b45"
+         },
+         {
+            "data":{
+               "mail":"tim@2log.io",
+               "name":"Tim"
+            },
+            "uuid":"61ce485a2792a23e93583b14"
+         },
+         {
+            "data":{
+               "mail":"friedemann@2log.io",
+               "name":"Frime"
+            },
+            "uuid":"61ce3a492792a23e93583b12"
+         }
+      ],
+      "metadata":{
+         
+      }
+   }
+}
+```
