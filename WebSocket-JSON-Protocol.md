@@ -289,12 +289,14 @@ That's why the uuid **and** the index must be included in every edit operation. 
 
 The following commands are available to modify lists:
 
-| command  |  parameters |  function |
+| `command`  |  `parameters` |  description |
 |---|---|---|
 |  `synclist:append` |  `data`, the new Item in JSON format |  Appends an item at the end of the list |
 |  `synclist:insertat` |  `data`, `index` | Inserts `data` at the given index |
 |  `synclist:appendlist` | `data`, an JSON array of items to insert  | Appends multiple items at the end of the list  |
 | `synclist:set` |  `data`, `index`, `uuid` | Replaces the item at `index` with `data` |
 | `synclist:property:set` | `property`, `data`, `index`, `uuid` | Sets a single field with name `property` to `data` at the given `index` position |
+| `synclist:remove` | `index`, `uuid` |  Removes the item at `index` from the list |
 | `synclist:property:clear`  |   | Removes all items from the list |
 |  `synclist:delete` |   | Deletes the list completely, including all persisted files or database entries |
+| `synclist:metadata:set`| `data` | Resets the metadata object of the list | 
