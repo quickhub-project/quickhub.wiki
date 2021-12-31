@@ -265,10 +265,36 @@ And the server will give you the whole list at once:
    }
 }
 ```
+
+If you just want to query a subset of the list, you can use the following command:
+
+```
+{
+   "command":"synclist:get",
+   "parameters":{
+      "from":0 
+      "count":42 
+   }
+   "token":"{d6c5c2b1-f0e8-4bda-a8c3-2df8a152e711}"
+}
+```
+
 Note: If the list is empty, the server will directly send you an (empty) dump command instead of `synclist:init`.
 
-If for some reason there is an asynchronicity between the local data and the data on the server (the last one is the single source of truth) the uuid helps to prevent chaos and misunderstandings. 
+### Modify data
 
-That's why the uuid and the index must be included in every edit operation.  The server then checks if uuid and index match. If not, the index is corrected or an error is returned, depending on the implementation of the endpoint. 
+If for some reason there is an asynchronicity between your local data and the data on the server (the last one is the single source of truth) the uuid helps to prevent chaos and misunderstandings. 
 
+That's why the uuid **and** the index must be included in every edit operation.  The server then checks if uuid and index match. If not, the index is corrected or an error is returned, depending on the implementation of the endpoint. 
 
+The following commands are available to modify lists:
+
+| command  |  parameters |  function |
+|---|---|---|
+|  `synclist:append` |  `data`, the new Item in JSON format |  Appends an item at the end of the list |
+|  `synclist:insertat` |  `data`, `index` | Inserts `data` at the given index |
+|  `synclist:appendlist` | `data`, an JSON array of items to insert  | Appends multiple items at the end of the list  |
+| `synclist:set` |  `data`, `index`, `uuid` | Replaces the item at `index` with `data` |
+| `synclist:property:set` | `property`, `data`, `index`, `uuid` | Sets a single field with name `property` to `data` at the given `index` position |
+| `synclist:property:clear`  |   | Removes all items from the list |
+|  `synclist:delete` |   | Deletes the list completely, including all persisted files or database entries |
