@@ -214,6 +214,7 @@ The Second message you receive is a init message, which contains the number of i
 }
 ```
 Based on the item count it's up to you wether you request the whole list or just a subset. The metadata field can be used to store additional meta information about the list in form of a simple JSON object. It might be empty If you didn't put some data in it.
+From now on you will be notified in real time as soon as something changes on the list.
 
 If you decide to fetch the whole list, just send 
 
@@ -259,5 +260,10 @@ And the server will give you the whole list at once:
    }
 }
 ```
-
 Note: If the list is empty, the server will directly send you an (empty) dump command instead of `synclist:init`.
+
+If for some reason there is an asynchronicity between the local data and the data on the server (the last one is the single source of truth) the uuid helps to prevent chaos and misunderstandings. 
+
+That's why the uuid and the index must be included in every edit operation.  The server then checks if uuid and index match. If not, the index is corrected or an error is returned, depending on the implementation of the endpoint. 
+
+
