@@ -213,8 +213,13 @@ The Second message you receive is a init message, which contains the number of i
    }
 }
 ```
-Based on the item count it's up to you wether you request the whole list or just a subset. The metadata field can be used to store additional meta information about the list in form of a simple JSON object. It might be empty If you didn't put some data in it.
+
 From now on you will be notified in real time as soon as something changes on the list.
+
+### Fetch data
+
+Based on the item count it's up to you wether you request the whole list or just a subset. The metadata field can be used to store additional meta information about the list in form of a simple JSON object. It might be empty If you didn't put some data in it.
+
 
 If you decide to fetch the whole list, just send 
 
