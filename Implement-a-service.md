@@ -24,7 +24,7 @@ bool MyAwesomeService::call(QString call, QString token, QString cbID, QVariant 
  
     return false;
 }
-``
+```
 
 After implementing a service, the service must be registered with the service manager in the Init function of the plugin.
 
