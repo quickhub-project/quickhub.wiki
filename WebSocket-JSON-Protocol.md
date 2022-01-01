@@ -186,15 +186,14 @@ In case something goes wrong there are a number of error codes used by both the 
 They are included whenever a command returns with `<command>:failed`. 
 
 
-| `command`  |  `parameters` |  description |
+| errorcode  |  name |  description |
 |---|---|---|
-```
-PERMISSION_DENIED = -1
-UNKNOWN_ITEM = -2
-INVALID_PARAMETERS = -3,
-STORAGE_ERROR = -4,
-UNKNOWN_ERROR = -5
-```
+| -1 | PERMISSION_DENIED | You don't have the permissions to do what you tried to do. |
+| -2 |UNKNOWN_ITEM | You tried to access or modify an item that doesn't exist. |
+| -3 | INVALID_PARAMETERS | There is something wrong with the parameters. Maybe you missed an expected parameter or you tried to access an index that doesn't exist. |
+| -4 | STORAGE_ERROR | Something has failed in the backend. The attached storage wasn't able to persist the data. |
+| -5 | UNKNOWN_ERROR | Something went somewhere wrong... ;)|
+
 
 ## Lists
 
