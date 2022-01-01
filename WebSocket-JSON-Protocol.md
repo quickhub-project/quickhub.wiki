@@ -180,6 +180,22 @@ The descriptor is a string and describes to which resource you want to connect c
 
 In addition to the endpoints provided by QuickHub, additional endpoints can be added via plugins. An example of this is 2log.io, which provides application-specific data endpoints via various plugins.
 
+## Error Codes
+
+In case something goes wrong there are a number of error codes used by both the list and the object resource.
+They are included whenever a command returns with `<command>:failed`. 
+
+
+| `command`  |  `parameters` |  description |
+|---|---|---|
+```
+PERMISSION_DENIED = -1
+UNKNOWN_ITEM = -2
+INVALID_PARAMETERS = -3,
+STORAGE_ERROR = -4,
+UNKNOWN_ERROR = -5
+```
+
 ## Lists
 
 To attach your channel to a list, send the following command:
