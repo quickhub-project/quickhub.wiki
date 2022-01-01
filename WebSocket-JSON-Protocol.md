@@ -300,3 +300,42 @@ The following commands are available to modify lists:
 | `synclist:clear`  |   | Removes all items from the list |
 |  `synclist:delete` |   | Deletes the list completely, including all persisted files or database entries |
 | `synclist:metadata:set`| `data` | Resets the metadata object of the list | 
+
+the server responds with either `<command>:failed` or `<command>:success`.
+In case of `<command>:failed`, the server will send an `errorcode` and a human-readable `errorstring` with the parameters of the response.
+
+The server uses exactly the same commands to publish changes to the clients. Accordingly, all commands must be implemented on the client side to keep the local list synchronized and up to date. Note that the data which comes from the server is wrapped in a JSON object which contains the uuid field again. Make sure to don't wrap things up here ;)
+
+Example - append a item to the list 
+```
+{
+   "command":"synclist:append",
+   "parameters":{
+      "data":{
+         "name":"Max",
+         "surname":"Mustermann"
+      }
+   },
+   "token":"{68c1f999-97f2-407b-969e-1e662dc49818}"
+}
+```
+
+The server will respond with `{"command": "synclist:append:success"}`.
+Next, it will forward the new message to all clients. 
+```
+{
+   "command":"synclist:append",
+   "parameters":{
+      "data":{
+         "data":{
+            "entityID":"Max",
+            "entityType":"Mustermann"
+         },
+         "uuid":"61ce3a492792a23e93583b45
+      }
+   },
+   "reply":true
+}
+```
+
+The reply flagt indicates again that this message refers to a request from you. All other clients receive a false here.
