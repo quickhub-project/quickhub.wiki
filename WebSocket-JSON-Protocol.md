@@ -174,7 +174,7 @@ The following example JSON messages always take place in the context of a separa
 
 After opening a new channel, we send the attach command. You can attach to three kind of data resources:
  - Synchronized lists
- - Synchronized JSON objects
+ - Synchronized objects (key value pairs)
 
 The descriptor is a string and describes to which resource you want to connect concretely. It is a kind of unique identifier which selects the underlying data source. QuickHub comes with two endpoints that implicitly create the resource when they are used for the first time. The data will be automatically persisted on the file system on the server side. The corresponding descriptor always starts with `home/...` or `public/...`.
 
@@ -354,3 +354,55 @@ Next, it will forward the new message to all clients.
 ```
 
 The reply flagt indicates again that this message refers to a request from you. All other clients receive a false here.
+
+## Objects
+
+The object is much simpler than the list. 
+
+### Fetch data
+
+To attach your channel to a object, send the following command:
+```
+{
+   "command":"object:attach",
+   "payload":{
+      "descriptor":"home/settings/statistics"
+   },
+   "token":"{3a0459a1-27d1-48e1-93c4-3d0fce356308}"
+}
+```
+
+The server will answer with `{"command": "object:attach:success"}` or `{"command": "object:attach:failed"}`. In the second case, have a look at the error codes already mentioned above.
+
+If the former is the case, you will receive a dump with all key value pairs.
+
+```
+{
+   "command":"object:dump",
+   "parameters":{
+      "data":{
+         "key1":{
+            "data":"value1",
+            "lastupdate":1640897113388,
+            "userid":"admin"
+         },
+         "key2":{
+            "data":"value2",
+            "lastupdate":1640897113388,
+            "userid":"admin"
+         }
+      },
+      "metadata":{
+         
+      }
+   }
+}
+```
+
+The structure of the dump of an object is analogous to that of a list. In addition to the actual payload value (data), some context information is also sent. This includes the timestamp and the user ID of the last property change.
+
+### Modify data
+
+There is just one simple command to set properties:
+
+
