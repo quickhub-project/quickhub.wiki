@@ -372,7 +372,7 @@ To attach your channel to a object, send the following command:
 }
 ```
 
-The server will answer with `{"command": "object:attach:success"}` or `{"command": "object:attach:failed"}`. In the second case, have a look at the error codes already mentioned above.
+The server will answer with `object:attach:success` or `object:attach:failed`. In the second case, have a look at the error codes already mentioned above.
 
 If the former is the case, you will receive a dump with all key value pairs.
 
@@ -404,5 +404,15 @@ The structure of the dump of an object is analogous to that of a list. In additi
 ### Modify data
 
 There is just one simple command to set properties:
+```
+{
+   "command":"object:property:set",
+   "parameters":{
+      "data": "value2",
+      "property":"key1"
+   }
+}
+```
 
+the same command is also used by the server to keep the object synchronized locally, whenever a property changes.
 
