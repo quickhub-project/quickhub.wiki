@@ -1,4 +1,4 @@
-# Welcome to the QuickHub WiKi!
+# Welcome to the QuickHub Wiki!
 
 Yes, it's really true, there is a wiki here.I will try to gradually maintain a documentation here that, unlike the code and API documentation, deals in particular with the concepts behind the QuickHub framework. 
 
