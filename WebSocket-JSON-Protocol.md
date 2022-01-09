@@ -467,3 +467,19 @@ The server responds with a complete overview of the device.
    }
 }
 ```
+
+Description of fields contained in the device dump
+
+| field name | type | description |
+|---|---|---|
+| `desc` | string |  Description / human readable name of the device  |
+| `funcs` | array of objects | Contains an object for each callable function |
+| `on` | bool |  Holds wether the device is currently online or offline  |
+| `permissions` | object (string -> bool) | Holds the permissions that the device has. This property is optional. |
+| `props` | array of objects | Holds an array of `property` objects |
+| `suid` | string | Holds the short UID of the device. Normally a string of 4 characters (numbers and capital letters) to uniquely identify a device within a QuickHub instance. |
+| `tmp` | bool | It is possible to attach to a device address even before this address has been assigned to a device. In this case it is a temporary handle and `tmp` is true. |
+| type | string | Contains information about the device type. |
+| uuid | string | The unique id of the device. |
+
+
