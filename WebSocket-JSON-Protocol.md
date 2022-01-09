@@ -6,7 +6,7 @@ The basic principle is very similar to SocketIO. So-called virtual connections c
 
 To open a communication channel, send the following message:
 
-```
+```json
 {
     "command": "connection:register",
     "uuid": "1"
@@ -15,7 +15,7 @@ To open a communication channel, send the following message:
 The uuid needs to be unique in the scope of this connection. 
 The server confirms the successful opening of a communication channel with the following message: 
 
-```
+```json
 {
     "command": "connection:registered",
     "uuid": "1"
@@ -24,7 +24,7 @@ The server confirms the successful opening of a communication channel with the f
 
 Now you are able to use the new channel to send messages to the server: 
 
-```
+```json
 {
     "command": "send",
     "uuid": "1",
@@ -39,7 +39,7 @@ You can open and close channels as desired.
 
 To close a communication channel use the following command: 
 
-```
+```json
 {
     "command": "connection:close",
     "uuid": "1"
@@ -48,7 +48,7 @@ To close a communication channel use the following command:
 
 The server will confirm with:
 
-```
+```json
 {
     "command": "connection:closed",
     "uuid": "1"
@@ -74,7 +74,7 @@ The authentication of users works via username and password. User logins allow m
 
 Let's use our just created channel to log in.
 
-```
+```json
 {
     "command": "send",
     "payload": {
@@ -90,7 +90,7 @@ Let's use our just created channel to log in.
 In this example we use the initial standard password to log in. 
 In case of success the server will answer with the following message. In addition to the token, you will receive further information about the logged-in user.
 
-```
+```json
 {
     "command": "send",
     "payload": {
@@ -128,7 +128,7 @@ Make sure to store the token, it will be needed for any further operations. Note
 
 To avoid session timeouts, make sure to call ```user:extendsession``` periodically. 
 
-```
+```json
 {
     "command": "send",
     "payload": {
@@ -145,7 +145,7 @@ A legitimate use case for automatic session renewal would be, for example, a che
 ## Logout
 
 To logout, send the following command:
-```
+```json
 {
     "command": "send",
     "payload": {
@@ -157,7 +157,7 @@ To logout, send the following command:
 ```
 The server will confirm with the following message:
 
-```
+```json
 {
     "command": "send",
     "payload": {
@@ -199,7 +199,7 @@ They are included whenever a command returns with `<command>:failed`.
 
 To attach your channel to a list, send the following command:
 
-```
+```json
 {
    "command":"synclist:attach",
    "payload":{
@@ -209,7 +209,7 @@ To attach your channel to a list, send the following command:
 }
 ```
 When it fails, you will receive something like..
-```
+```json
 {
    "command":"synclist:attach:fail",
    "errorstring":"Something really bad happened"
@@ -217,7 +217,7 @@ When it fails, you will receive something like..
 ```
 In case of success, the server responds with `{"command": "synclist:attach:success"}`.
 The Second message you receive is a init message, which contains the number of items in the list.
-```
+```json
 {
    "command":"synclist:init",
    "parameters":{
@@ -238,7 +238,7 @@ Based on the item count it's up to you wether you request the whole list or just
 
 If you decide to fetch the whole list, just send 
 
-```
+```json
 {
    "command":"synclist:dump",
    "token":"{d6c5c2b1-f0e8-4bda-a8c3-2df8a152e711}"
@@ -247,7 +247,7 @@ If you decide to fetch the whole list, just send
 
 And the server will give you the whole list at once:
 
-```
+```json
 {
    "command":"synclist:dump",
    "parameters":{
@@ -283,7 +283,7 @@ And the server will give you the whole list at once:
 
 If you just want to query a subset of the list, you can use the following command:
 
-```
+```json
 {
    "command":"synclist:get",
    "parameters":{
@@ -322,7 +322,7 @@ In case of `<command>:failed`, the server will send an `errorcode` and a human-r
 The server uses exactly the same commands to publish changes to the clients. Accordingly, all commands must be implemented on the client side to keep the local list synchronized and up to date. Note that the data which comes from the server is wrapped in a JSON object which contains the uuid field again. Make sure to don't wrap things up here ;)
 
 Example - append a item to the list 
-```
+```json
 {
    "command":"synclist:append",
    "parameters":{
@@ -337,7 +337,7 @@ Example - append a item to the list
 
 The server will respond with `{"command": "synclist:append:success"}`.
 Next, it will forward the new message to all clients. 
-```
+```json
 {
    "command":"synclist:append",
    "parameters":{
@@ -346,7 +346,7 @@ Next, it will forward the new message to all clients.
             "entityID":"Max",
             "entityType":"Mustermann"
          },
-         "uuid":"61ce3a492792a23e93583b45
+         "uuid":"61ce3a492792a23e93583b45"
       }
    },
    "reply":true
@@ -362,7 +362,7 @@ The object is much simpler than the list.
 ### Fetch data
 
 To attach your channel to a object, send the following command:
-```
+```json
 {
    "command":"object:attach",
    "payload":{
@@ -376,7 +376,7 @@ The server will answer with `object:attach:success` or `object:attach:failed`. I
 
 If the former is the case, you will receive a dump with all key value pairs.
 
-```
+```json
 {
    "command":"object:dump",
    "parameters":{
@@ -404,7 +404,7 @@ The structure of the dump of an object is analogous to that of a list. In additi
 ### Modify data
 
 There is just one simple command to set properties:
-```
+```json
 {
    "command":"object:property:set",
    "parameters":{
@@ -416,3 +416,54 @@ There is just one simple command to set properties:
 
 the same command is also used by the server to keep the object synchronized locally, whenever a property changes.
 
+
+## Devices
+
+Talking to devices is basically the same scheme. 
+Send the following command to attach to your device. 
+
+```json
+{
+   "command":"device:attach",
+   "payload":{
+      "descriptor":"address/of/device"
+   }
+}
+```
+ 
+The server responds with a complete overview of the device. 
+
+```json
+{
+   "command":"device:dump",
+   "parameters":{
+      "desc":"I'm the device",
+      "funcs":[
+         {
+            "name":"setPropertyVal"
+         }
+      ],
+      "on":false,
+      "permissions":{
+         "lab.admin":true,
+         "lab.canEditDevices":true
+      },
+      "props":[
+         {
+            "confTS":115,
+            "dirty":false,
+            "metadata":{
+               
+            },
+            "name":"dotResource",
+            "setVal":null,
+            "val":"foo/dot"
+         }
+      ],
+      "suid":"",
+      "tmp":false,
+      "type":"Selfservice-Terminal",
+      "uuid":"selfservice01"
+   }
+}
+```
