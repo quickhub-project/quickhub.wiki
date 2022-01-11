@@ -554,7 +554,7 @@ The new confirmed value should now be received shortly afterwards.
    },
    "reply":false
 }
-
+```
 Note: The confirmed value does not have to correspond to the requested value. 
 Example: If a radio only supports the volume 0-9 and a request for volume 10 is received, the device can also confirm the maximum value, i.e. 9, depending on the implementation. However, the dirty flag will now be false because the device has responded to the property change request.
 
