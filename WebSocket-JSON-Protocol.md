@@ -419,6 +419,21 @@ the same command is also used by the server to keep the object synchronized loca
 
 ## Devices
 
+Here is the protocol that can be used to communicate with an already registered Device. The communication does not take place directly with the device, but with a digital twin on the server side.
+
+The server takes care of keeping states and property changes in case the addressed device is not online at the moment. Property changes are delivered as soon as the device comes back online.
+
+### Error codes
+
+| errorcode  |  name |  description |
+|---|---|---|
+| -1 | FUNCTION_NOT_EXIST | The function does not exist |  
+| -2 | DEVICE_NOT_AVAILABLE | The requested device does not exist|       
+| -3 | PROPERTY_NOT_EXISTS | The requested property does not exist on this device |       
+| -4 | PERMISSION_DENIED | You don't have the required permissions  |     
+
+### Attach to an device
+
 Talking to devices is basically the same scheme. 
 Send the following command to attach to your device. 
 
@@ -492,3 +507,57 @@ Description of a single property object contained in the device dump
 | `name` | string | property name |
 | `setVal` | depends on property | the last requested value |
 | `val` | depends on property | the last sent/confirmed property value by the device |
+
+
+### Set properties
+
+To set a device property, use the following command
+```json
+{
+   "command":"device:setproperty",
+   "parameters":{
+      "property":"myProperty",
+      "value":"desiredValue"
+   }
+}
+```
+
+The server will respond with `device:setproperty:success` or `device:setproperty:failed` with one of the error codes mentioned above.
+
+When a property change request is made, the server first sends the new `set` value to all connected clients. 
+Since the device has not yet confirmed the new property value, the dirty flag is still true in the first moment.
+ 
+```json
+{
+   "command":"device:prop:set",
+   "parameters":{
+      "myProperty":{
+         "dirty":true,
+         "set":"desiredValue"
+      }
+   }
+}
+```
+If the device is online, the server will forward the request to the device by calling the appropriate setter for the property. According to the specification, the server must immediately confirm the new, current value.
+
+The new confirmed value should now be received shortly afterwards.
+
+```json
+{
+   "command":"device:prop:set",
+   "parameters":{
+      "myProperty":{
+         "dirty":false,
+         "real":"desiredValue",
+         "timestamp":1641906083996
+      }
+   },
+   "reply":false
+}
+
+Note: The confirmed value does not have to correspond to the requested value. 
+Example: If a radio only supports the volume 0-9 and a request for volume 10 is received, the device can also confirm the maximum value, i.e. 9, depending on the implementation. However, the dirty flag will now be false because the device has responded to the property change request.
+
+
+
+
