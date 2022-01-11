@@ -205,7 +205,7 @@ To attach your channel to a list, send the following command:
    "payload":{
       "descriptor":"public/2log-people"
    },
-   "token":"{d6c5c2b1-f0e8-4bda-a8c3-2df8a152e711}"
+   "token":"<YOUR TOKEN>"
 }
 ```
 When it fails, you will receive something like..
@@ -241,7 +241,7 @@ If you decide to fetch the whole list, just send
 ```json
 {
    "command":"synclist:dump",
-   "token":"{d6c5c2b1-f0e8-4bda-a8c3-2df8a152e711}"
+   "token":"<YOUR TOKEN>"
 }
 ```
 
@@ -290,7 +290,7 @@ If you just want to query a subset of the list, you can use the following comman
       "from":0 
       "count":42 
    }
-   "token":"{d6c5c2b1-f0e8-4bda-a8c3-2df8a152e711}"
+   "token":"<YOUR TOKEN>"
 }
 ```
 
@@ -331,7 +331,7 @@ Example - append a item to the list
          "surname":"Mustermann"
       }
    },
-   "token":"{68c1f999-97f2-407b-969e-1e662dc49818}"
+   "token":"<YOUR TOKEN>"
 }
 ```
 
@@ -368,7 +368,7 @@ To attach your channel to a object, send the following command:
    "payload":{
       "descriptor":"home/settings/statistics"
    },
-   "token":"{3a0459a1-27d1-48e1-93c4-3d0fce356308}"
+   "token":"<YOUR TOKEN>"
 }
 ```
 
@@ -410,7 +410,8 @@ There is just one simple command to set properties:
    "parameters":{
       "data": "value2",
       "property":"key1"
-   }
+   },
+   "token":"<YOUR TOKEN>"
 }
 ```
 
@@ -442,7 +443,8 @@ Send the following command to attach to your device.
    "command":"device:attach",
    "payload":{
       "descriptor":"address/of/device"
-   }
+   },
+   "token":"<YOUR TOKEN>"
 }
 ```
  
@@ -518,7 +520,8 @@ To set a device property, use the following command
    "parameters":{
       "property":"myProperty",
       "value":"desiredValue"
-   }
+   },
+   "token":"<YOUR TOKEN>"
 }
 ```
 
@@ -551,8 +554,7 @@ The new confirmed value should now be received shortly afterwards.
          "real":"desiredValue",
          "timestamp":1641906083996
       }
-   },
-   "reply":false
+   }
 }
 ```
 Note: The confirmed value does not have to correspond to the requested value. 
