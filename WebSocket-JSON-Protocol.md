@@ -450,7 +450,7 @@ The server responds with a complete overview of the device.
       },
       "props":[
          {
-            "confTS":115,
+            "timestamp":115,
             "dirty":false,
             "metadata":{
                
@@ -479,7 +479,16 @@ Description of fields contained in the device dump
 | `props` | array of objects | Holds an array of `property` objects |
 | `suid` | string | Holds the short UID of the device. Normally a string of 4 characters (numbers and capital letters) to uniquely identify a device within a QuickHub instance. |
 | `tmp` | bool | It is possible to attach to a device address even before this address has been assigned to a device. In this case it is a temporary handle and `tmp` is true. |
-| type | string | Contains information about the device type. |
-| uuid | string | The unique id of the device. |
+| `type` | string | Contains information about the device type. |
+| `uuid` | string | The unique id of the device. |
 
+Description of a single property object contained in the device dump
 
+| field name | type | description |
+|---|---|---|
+| `timestamp` | ms since epoch | timestamp of last update received from the device |
+| `dirty` | bool | indicates wether a requested property update was confirmed by the device |
+| `metadata` | object | can contain custom metadata about the property (e.g. unit string, icon, description text, whatever..) |
+| `name` | string | property name |
+| `setVal` | depends on property | the last requested value |
+| `val` | depends on property | the last sent/confirmed property value by the device |
